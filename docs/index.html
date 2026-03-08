@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ReuseHub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <!-- Tailwind CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts: Rubik -->
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&display=swap" rel="stylesheet">
+	
+	<!-- Font Awesome (tasuta CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+	<script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+	<style>
+		@keyframes marquee {
+		  0%   { transform: translateX(0%); }
+		  100% { transform: translateX(-50%); }
+		}
+
+		.animate-marquee {
+		  display: flex;
+		  width: fit-content;
+		  animation: marquee linear infinite;
+		}
+		[x-cloak] { display: none !important; }
+	    
+		body {
+            font-family: 'Rubik', sans-serif;
+        }
+	</style>
+</head>
+
+	<header class="bg-white bg-opacity-80 shadow-md sticky top-0 z-50">
+  <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+
+    <!-- Vasak: Logo -->
+    <div class="w-1/5 flex-shrink-0">
+      <a href="reusehub3.html">
+        <img src="images/logo.png" alt="ReuseHub logo" class="h-14">
+      </a>
+    </div>
+
+    <!-- Keskmine: Nav -->
+    <nav class="w-3/5 text-center space-x-6">
+      <a href="#vision" class="text-gray-700 hover:text-green-600 font-medium" data-en="Vision" data-ee="Visioon">Vision</a>
+      <a href="#how-it-works" class="text-gray-700 hover:text-green-600 font-medium" data-en="How it works" data-ee="Kuidas see töötab">How it works</a>
+      <a href="#contact" class="text-gray-700 hover:text-green-600 font-medium" data-en="Contact" data-ee="Kontakt">Contact</a>
+    </nav>
+
+    <!-- Parem: Keelevahetus + KKK nupp -->
+	<div class="w-1/5 flex justify-end items-center space-x-3">
+	  <!-- Keele nupud -->
+	  <div class="flex items-center space-x-1 mr-3">
+		<button onclick="setLanguage('ee')" class="text-sm text-gray-700 hover:text-green-600 font-medium">EE</button>
+		<span class="text-gray-400">/</span>
+		<button onclick="setLanguage('en')" class="text-sm text-gray-700 hover:text-green-600 font-medium">EN</button>
+	  </div>
+
+	  <!-- KKK/FAQ nupp -->
+	  <a href="#faq" class="bg-green-800 text-white px-4 py-2 rounded-full font-medium hover:bg-green-600 transition"
+		 data-en="FAQ" data-ee="KKK">
+		FAQ
+	  </a>
+	</div>
+
+
+  </div>
+</header>
+
+
+
+
+	<body class="relative min-h-screen bg-no-repeat bg-top bg-center"
+		  style="background-image: url('images/background1.png');
+			background-size: 1200px auto;
+			background-position: center top;">
+
+		<div class="absolute inset-0 bg-black bg-opacity-40 z-0"></div>
+    <div class="relative z-10 flex flex-col min-h-screen">
+  
+        <div class="bg-white bg-opacity-80 min-h-screen">
+
+ <!--HERO sektsioon-->
+	<section class="relative min-h-screen px-4 py-16 bg-cover bg-center bg-no-repeat text-white"
+         style="background-image: url('images/reusehub1.png');">
+
+ 
+	  <!-- Tumendav kiht -->
+	  <div class="absolute inset-0 bg-black bg-opacity-30 z-0"></div>
+
+	  <!-- Sisu -->
+	  <div class="relative z-10 max-w-6xl mx-auto grid md:grid-cols-2 gap-8 items-center h-full text-center md:text-center pt-24 md:pt-32 lg:pt-40">
+
+		<!-- Vasak pool -->
+		<div>
+		  <h1 class="text-3xl font-bold leading-tight mb-4" data-en="One company’s leftovers are another’s lifesaver." data-ee="Ühe ettevõtte ülejääk on teise jaoks päästerõngas.">
+			One company’s leftovers are another’s lifesaver.
+		  </h1>
+		  <p class="text-lg font-light mb-6" data-en="List your unused items and help someone else thrive." data-ee="Lisa oma kasutuna seisvad esemed ja aita teisel kasvada.">
+			List your unused items and help someone else thrive.
+		  </p>
+		  
+		<button onclick="document.getElementById('uploadModal').classList.remove('hidden')"
+			class="bg-green-800 text-white font-medium px-8 py-3 rounded-full hover:bg-green-600 transition duration-300"
+			data-en="LIST YOUR ITEMS" data-ee="LISA ESEMED">
+			LIST YOUR ITEMS
+		</button>
+
+		  		
+		</div>
+
+		<!-- Parem pool -->
+		<div>
+		  <h1 class="text-3xl font-bold leading-tight mb-4" data-en="Find what you need – fast." data-ee="Leia, mida vajad – kiiresti.">
+			Find what you need – fast.
+		  </h1>
+		  <p class="text-lg font-light mb-6" data-en="Desks, chairs, monitors and more – all waiting to be reused." data-ee="Lauad, toolid, monitorid ja palju muud – kõik ootavad uut elu.">
+			Desks, chairs, monitors and more – all waiting to be reused.
+		  </p>
+			<a onclick="document.getElementById('findModal').classList.remove('hidden')" 
+			   class="bg-green-800 text-white font-medium px-8 py-3 rounded-full hover:bg-green-600 hover:scale-105 transition duration-300 inline-block cursor-pointer"
+			   data-en="FIND THINGS" data-ee="LEIA ESEMED">
+			  FIND THINGS
+			</a>
+		</div>
+
+	  </div>
+	</section>
+
+
+			<section id="categories" class="py-20 bg-white bg-opacity-10 text-center">
+			  <div class="max-w-6xl mx-auto px-4">
+				<h2 class="text-3xl font-bold mb-10" data-en="Find items by category. Click a picture." data-ee="Leia toode või ese kategooria järgi. Klõpsa piltidele.">
+				  Leia toode või ese kategooria järgi. Klõpsa piltidele.
+				</h2>
+
+				<div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+				  <!-- Elektroonika -->
+				  <a href="#elektroonika" class="group">
+					<img src="images/electronics.png" alt="Elektroonika" class="w-full h-48 object-cover rounded-lg shadow-md group-hover:scale-105 transition-transform duration-300">
+					<p class="mt-2 font-medium text-gray-800 group-hover:text-green-600" data-en="Electronics" data-ee="Elektroonika">Electronics</p>
+				  </a>
+
+				  <!-- Mööbel -->
+				  <a href="#moobel" class="group">
+					<img src="images/furniture.png" alt="Mööbel" class="w-full h-48 object-cover rounded-lg shadow-md group-hover:scale-105 transition-transform duration-300">
+					<p class="mt-2 font-medium text-gray-800 group-hover:text-green-600" data-en="Furniture" data-ee="Mööbel">Furniture</p>
+				  </a>
+
+				  <!-- Tarvikud -->
+				  <a href="#tarvikud" class="group">
+					<img src="images/supplies.png" alt="Tarvikud" class="w-full h-48 object-cover rounded-lg shadow-md group-hover:scale-105 transition-transform duration-300">
+					<p class="mt-2 font-medium text-gray-800 group-hover:text-green-600" data-en="Supplies" data-ee="Tarvikud">Supplies</p>
+				  </a>
+
+				  <!-- Muu -->
+				  <a href="#muu" class="group">
+					<img src="images/other.png" alt="Muu" class="w-full h-48 object-cover rounded-lg shadow-md group-hover:scale-105 transition-transform duration-300">
+					<p class="mt-2 font-medium text-gray-800 group-hover:text-green-600"data-en="Other" data-ee="Muu">Other</p>
+				  </a>
+				</div>
+			  </div>
+			</section>
+			
+			<!-- Vision & Mission -->
+			<section id="vision" class="px-4 py-10">
+			  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8 items-center">
+				<div>
+				  <h2 class="text-3xl font-bold mb-6"
+					  data-en="Our vision & mission"
+					  data-ee="Meie visioon ja missioon">
+					Our vision & mission
+				  </h2>
+
+				  <h3 class="text-xl font-medium mb-1"
+					  data-en="Our vision"
+					  data-ee="Meie visioon">
+					Our vision
+				  </h3>
+				  <p class="mb-4 font-light"
+					 data-en="To create a sustainable business ecosystem where office resources are reused and repurposed."
+					 data-ee="Luua kestlik ärikeskkond, kus kontorivahendid leiavad uue elu.">
+					To create a sustainable business ecosystem where office resources are reused and repurposed.
+				  </p>
+
+				  <h3 class="text-xl font-medium mb-1"
+					  data-en="Our mission"
+					  data-ee="Meie missioon">
+					Our mission
+				  </h3>
+				  <p class="font-light"
+					 data-en="To reduce waste and promote sharing by connecting companies with used office items to those who need them."
+					 data-ee="Vähendada jäätmeid ja soodustada jagamist, ühendades ettevõtted kasutatud kontoritarvetega neid vajavate osapooltega.">
+					To reduce waste and promote sharing by connecting companies with used office items to those who need them.
+				  </p>
+				</div>
+
+				<div>
+				  <img src="images/old-office-items.png" alt="Old office items"
+					   class="w-full max-w-md md:max-w-lg lg:max-w-xl mx-auto">
+				</div>
+			  </div>
+			</section>
+			
+			<!-- How It Works -->
+			<section id="how-it-works" class="px-4 py-14 text-center">
+
+			  <h2 class="text-3xl font-bold mb-4"
+				  data-en="How it works – in 4 simple steps"
+				  data-ee="Kuidas see töötab – 4 lihtsa sammuga">
+				How it works – in 4 simple steps
+			  </h2>
+
+			  <p class="text-lg font-light mb-10"
+				 data-en="ReuseHub makes sharing between companies effortless. Here’s how:"
+				 data-ee="ReuseHub muudab ettevõtetevahelise jagamise lihtsaks. Vaatame, kuidas see käib:">
+				ReuseHub makes sharing between companies effortless. Here’s how:
+			  </p>
+
+			  <div class="max-w-4xl mx-auto flex flex-col gap-8 text-center">
+
+				<div>
+				  <h3 class="text-lg font-semibold mb-2"
+					  data-en="🌟 Create an account"
+					  data-ee="🌟 Loo konto">
+					🌟 Create an account
+				  </h3>
+				  <p class="font-light"
+					 data-en="Sign up with your company details to get started"
+					 data-ee="Alusta registreerimisega, kasutades oma ettevõtte andmeid">
+					Sign up with your company details to get started
+				  </p>
+				</div>
+
+				<div>
+				  <h3 class="text-lg font-semibold mb-2"
+					  data-en="🌟 List items"
+					  data-ee="🌟 Lisa esemed">
+					🌟 List items
+				  </h3>
+				  <p class="font-light"
+					 data-en="Upload photos and descriptions of the office items you no longer need"
+					 data-ee="Lae üles fotod ja kirjelda kontoriesemeid, mida sa enam ei vaja">
+					Upload photos and descriptions of the office items you no longer need
+				  </p>
+				</div>
+
+				<div>
+				  <h3 class="text-lg font-semibold mb-2"
+					  data-en="🌟 Connect with companies"
+					  data-ee="🌟 Võta ühendust ettevõtetega">
+					🌟 Connect with companies
+				  </h3>
+				  <p class="font-light"
+					 data-en="Engage with other businesses to arrange pick-up or transfer"
+					 data-ee="Lepi teiste ettevõtetega kokku kauba üleandmine või transport">
+					Engage with other businesses to arrange pick-up or transfer
+				  </p>
+				</div>
+
+				<div>
+				  <h3 class="text-lg font-semibold mb-2"
+					  data-en="🌟 Share and benefit"
+					  data-ee="🌟 Jaga ja saa kasu">
+					🌟 Share and benefit
+				  </h3>
+				  <p class="font-light"
+					 data-en="Pass on your unused items and contribute to a circular economy"
+					 data-ee="Anna kasutamata esemed edasi ja toeta ringmajandust">
+					Pass on your unused items and contribute to a circular economy
+				  </p>
+				</div>
+			  </div>
+
+			  <div class="mt-12">
+				<h3 class="text-xl font-bold text-green-600 mb-4"
+				   data-en="Ready to join the movement?"
+				   data-ee="Oled valmis liituma?">
+				  Ready to join the movement?
+				</h3>
+				<a href="/register"
+				   class="bg-green-800 text-white px-6 py-3 rounded-full font-medium hover:bg-green-600 transition"
+				   data-en="Register" data-ee="Registreeru">
+				  Register
+				</a>
+			  </div>
+
+			</section>
+
+			
+        </div>
+    </div>
+	
+	<!-- TEAM Section -->
+		<section id="contact" class="px-4 py-16 bg-gray-100">
+		  <div class="max-w-6xl mx-auto text-center">
+			<h2 class="text-3xl font-bold mb-12 text-gray-800">Meet Our Team</h2>
+			<div class="grid gap-8 md:grid-cols-3">
+			  
+				<!-- Team Member 2 -->
+				  <div class="bg-white shadow-md p-6 rounded-lg transform transition duration-300 hover:scale-105 hover:shadow-lg">
+					<img src="images/team2.png" alt="Team Member 2" class="w-32 h-32 mx-auto rounded-full object-cover mb-4">
+					<h3 class="text-xl font-semibold text-gray-800">Jürgen Alliknurm</h3>
+					<p class="text-gray-500 mb-2">Graphic Designer</p>
+					<!--<p class="text-sm text-gray-600">jyrgen.alliknurm@reusehub.com</p>-->
+					<p class="text-sm text-gray-600">+372 534 66789</p>
+					
+				  <!-- Social Icons -->
+					  <div class="flex justify-center space-x-4 mt-2">
+						
+						<!--<a href="mailto:kenno.tamm@reusehub.com" class="text-gray-500 hover:text-red-500 transition">
+						  <i class="fas fa-envelope fa-lg"></i>
+						</a>-->
+					  </div>			  
+				  </div>
+			  
+				<!-- Team Member 3 -->
+				  <div class="bg-white shadow-md p-6 rounded-lg transform transition duration-300 hover:scale-105 hover:shadow-lg">
+					<img src="images/team3.png" alt="Team Member 3" class="w-32 h-32 mx-auto rounded-full object-cover mb-4">
+					<h3 class="text-xl font-semibold text-gray-800">Iris Sume Tagel</h3>
+					<p class="text-gray-500 mb-2">Graphic Designer</p>
+					<!--<p class="text-sm text-gray-600">iris.sume-tagel@reusehub.com</p>-->
+					<p class="text-sm text-gray-600">+372 555 99887</p>
+					
+					<!-- Social Icons -->
+					  <div class="flex justify-center space-x-4 mt-2">
+						
+						<!--<a href="mailto:kenno.tamm@reusehub.com" class="text-gray-500 hover:text-red-500 transition">
+						  <i class="fas fa-envelope fa-lg"></i>
+						</a>-->
+					  </div>
+				  </div>
+
+				<!-- Team Member -->
+					<div class="bg-white shadow-md p-6 rounded-lg transform transition duration-300 hover:scale-105 hover:shadow-lg">
+					  <img src="images/team1.png" alt="Team Member 1" class="w-32 h-32 mx-auto rounded-full object-cover mb-4">
+					  <h3 class="text-xl font-semibold text-gray-800">Indrek Tomingas</h3>
+					  <p class="text-gray-500 mb-2">Web Developer</p>
+					  <!--<p class="text-sm text-gray-600">indrek.tomingas@reusehub.com</p>-->
+					  <p class="text-sm text-gray-600 mb-4">+372 512 3456</p>
+					  
+					  <!-- Social Icons -->
+					  <div class="flex justify-center space-x-4 mt-2">
+						
+						<!--<a href="mailto:kenno.tamm@reusehub.com" class="text-gray-500 hover:text-red-500 transition">
+						  <i class="fas fa-envelope fa-lg"></i>-->
+						</a>
+					  </div>
+					</div> 
+			</div>
+		  </div>
+		</section>
+
+			<script>
+			  function carousel() {
+				  return {
+					paused: false,
+					selectedImage: { src: '', caption: '' },
+
+					images: [
+					  { src: 'images/1.jpg', alt: 'Chair', caption: 'Chair' },
+					  { src: 'images/2.jpg', alt: 'Table', caption: 'Table' },
+					  { src: 'images/3.jpg', alt: 'Lamp', caption: 'Lamp' },
+					  { src: 'images/4.jpg', alt: 'Monitor', caption: 'Monitor' },
+					  { src: 'images/5.jpg', alt: 'Printer', caption: 'Printer' },
+					  { src: 'images/6.jpg', alt: 'Shelf', caption: 'Shelf' }
+					]
+				  };
+				}
+
+			</script>
+	<script src="https://unpkg.com/alpinejs" defer></script>
+	
+	<!-- HÜPIKVORM -->
+		<div id="uploadModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+			<div class="bg-white rounded-lg shadow-lg w-full max-w-2xl max-h-screen overflow-y-auto p-8 relative">
+
+			<!-- Sulgemisnupp -->
+			<button onclick="document.getElementById('uploadModal').classList.add('hidden')"
+					class="absolute top-2 right-3 text-gray-600 hover:text-red-500 text-2xl">&times;</button>
+
+			<h2 class="text-2xl font-bold mb-4 text-center"
+				data-en="Add Item" data-ee="Lisa ese">Add Item</h2>
+
+			<form class="space-y-4">
+
+			  <!-- Pilt -->
+			  <label class="block">
+				<span class="block text-sm font-medium mb-1"
+					  data-en="Upload an image" data-ee="Lae üles pilt">Upload an image</span>
+				<div class="flex items-center justify-center border border-dashed border-gray-400 rounded p-4 cursor-pointer">
+				  <svg class="w-6 h-6 text-gray-600 mr-2" fill="none" stroke="currentColor" stroke-width="2"
+					   viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg>
+				  <span class="text-gray-600"
+						data-en="Choose file" data-ee="Vali fail">Choose file</span>
+				  <input type="file" class="hidden" />
+				</div>
+			  </label>
+
+			  <!-- Kauba nimi -->
+			  <input type="text" class="w-full border border-gray-300 rounded px-3 py-2"
+					 placeholder="Item title" data-en-placeholder="Item title" data-ee-placeholder="Kauba nimi" required>
+
+			  <!-- Kategooria -->
+			  <select class="w-full border border-gray-300 rounded px-3 py-2" required>
+				<option disabled selected data-en="Select category" data-ee="Vali kategooria">Select category</option>
+				<option data-en="Electronics" data-ee="Elektroonika">Electronics</option>
+				<option data-en="Furniture" data-ee="Mööbel">Furniture</option>
+				<option data-en="Supplies" data-ee="Tarvikud">Supplies</option>
+				<option data-en="Other" data-ee="Muu">Other</option>
+			  </select>
+
+			  <!-- Seisukord -->
+			  <select class="w-full border border-gray-300 rounded px-3 py-2" required>
+				<option disabled selected data-en="Condition" data-ee="Seisukord">Condition</option>
+				<option data-en="NEW" data-ee="UUS">NEW</option>
+				<option data-en="ALMOST NEW" data-ee="VÄHE KASUTATUD">ALMOST NEW</option>
+				<option data-en="USED" data-ee="KASUTATUD">USED</option>
+				<option data-en="DAMAGED" data-ee="DEFEKTIGA">DAMAGED</option>
+			  </select>
+
+			  <!-- Kirjeldus -->
+			  <textarea rows="3" class="w-full border border-gray-300 rounded px-3 py-2"
+						placeholder="Item description"
+						data-en-placeholder="Item description" data-ee-placeholder="Kauba kirjeldus"></textarea>
+
+			  <!-- Nimi -->
+			  <input type="text" class="w-full border border-gray-300 rounded px-3 py-2"
+					 placeholder="Your name"
+					 data-en-placeholder="Your name" data-ee-placeholder="Teie nimi" required>
+
+			  <!-- Telefon -->
+			  <input type="tel" class="w-full border border-gray-300 rounded px-3 py-2"
+					 placeholder="Phone number"
+					 data-en-placeholder="Phone number" data-ee-placeholder="Telefoninumber" required>
+
+			  <!-- E-mail -->
+			  <input type="email" class="w-full border border-gray-300 rounded px-3 py-2"
+					 placeholder="Email"
+					 data-en-placeholder="Email" data-ee-placeholder="E-mail" required>
+
+			  <!-- Teenused -->
+			  <div class="mb-4">
+				  <label class="inline-flex items-center">
+					<input type="checkbox" class="form-checkbox text-green-600" name="storage" id="storage">
+					<span class="ml-2" data-en="I need warehouse space" data-ee="Soovin laopinna teenust">I need warehouse space</span>
+				  </label>
+				</div>
+
+				<div class="mb-6">
+				  <label class="inline-flex items-center">
+					<input type="checkbox" class="form-checkbox text-green-600" name="moving" id="moving">
+					<span class="ml-2" data-en="I need moving service" data-ee="Soovin kolimisteenust">I need moving service</span>
+				  </label>
+				</div>
+			  
+			  
+			  <!-- Submit nupp -->
+			  <div class="text-center">
+				<button type="submit"
+						class="bg-green-600 text-white px-6 py-2 rounded-full hover:bg-green-700 transition font-medium"
+						data-en="UPLOAD" data-ee="LAE ÜLESSE">
+				  UPLOAD
+				</button>
+			  </div>
+
+			</form>
+		  </div>
+		</div>
+		
+		<!-- HÜPIKAKEN: LEIA ESEMED -->
+		<div id="findModal" class="fixed inset-0 bg-black bg-opacity-60 backdrop-blur-sm z-50 hidden">
+		  <div class="absolute top-0 left-0 w-full h-full flex justify-center items-center p-4 overflow-y-auto">
+			<div class="bg-white rounded-lg shadow-lg max-w-5xl w-full max-h-screen overflow-y-auto p-6 relative">
+
+			  <!-- SULGEMISE NUPP -->
+			  <button onclick="toggleFindModal()" class="absolute top-4 right-4 text-gray-600 hover:text-red-600 text-2xl font-bold">
+				&times;
+			  </button>
+
+			  <!-- PEALKIRI -->
+			  <h2 class="text-2xl font-bold mb-6 text-center" data-en="Available Items" data-ee="Saadaolevad esemed">
+				Available Items
+			  </h2>
+
+			  <!-- ESEMETE GRID -->
+			  <div class="grid md:grid-cols-2 gap-6">
+				
+				<!-- KAART 1 -->
+				<div class="border rounded-lg overflow-hidden shadow hover:shadow-lg transition">
+				  <img src="images/furniture.png" alt="Chair" class="w-full h-48 object-cover">
+				  <div class="p-4">
+					<h3 class="font-semibold text-lg mb-2" data-en="Ergonomic Chair" data-ee="Ergonoomiline tool">Ergonomic Chair</h3>
+					<p class="text-gray-600 mb-2" data-en="Well-maintained office chair with adjustable height" data-ee="Heas seisukorras reguleeritava kõrgusega kontoritool">
+					  Well-maintained office chair with adjustable height
+					</p>
+					<p class="text-green-600 font-bold mb-4" data-en="€0 (Free)" data-ee="€0 (Tasuta)">€0 (Free)</p>
+					<button class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 transition"
+					  data-en="Contact" data-ee="Võta ühendust">Contact</button>
+				  </div>
+				</div>
+				
+				<div class="border rounded-lg overflow-hidden shadow hover:shadow-lg transition">
+				  <img src="images/furniture.png" alt="Chair" class="w-full h-48 object-cover">
+				  <div class="p-4">
+					<h3 class="font-semibold text-lg mb-2" data-en="Ergonomic Chair" data-ee="Ergonoomiline tool">Ergonomic Chair</h3>
+					<p class="text-gray-600 mb-2" data-en="Well-maintained office chair with adjustable height" data-ee="Heas seisukorras reguleeritava kõrgusega kontoritool">
+					  Well-maintained office chair with adjustable height
+					</p>
+					<p class="text-green-600 font-bold mb-4" data-en="€0 (Free)" data-ee="€0 (Tasuta)">€0 (Free)</p>
+					<button class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 transition"
+					  data-en="Contact" data-ee="Võta ühendust">Contact</button>
+				  </div>
+				</div>
+				
+				<div class="border rounded-lg overflow-hidden shadow hover:shadow-lg transition">
+				  <img src="images/furniture.png" alt="Chair" class="w-full h-48 object-cover">
+				  <div class="p-4">
+					<h3 class="font-semibold text-lg mb-2" data-en="Ergonomic Chair" data-ee="Ergonoomiline tool">Ergonomic Chair</h3>
+					<p class="text-gray-600 mb-2" data-en="Well-maintained office chair with adjustable height" data-ee="Heas seisukorras reguleeritava kõrgusega kontoritool">
+					  Well-maintained office chair with adjustable height
+					</p>
+					<p class="text-green-600 font-bold mb-4" data-en="€0 (Free)" data-ee="€0 (Tasuta)">€0 (Free)</p>
+					<button class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 transition"
+					  data-en="Contact" data-ee="Võta ühendust">Contact</button>
+				  </div>
+				</div>
+
+				<div class="border rounded-lg overflow-hidden shadow hover:shadow-lg transition">
+				  <img src="images/furniture.png" alt="Chair" class="w-full h-48 object-cover">
+				  <div class="p-4">
+					<h3 class="font-semibold text-lg mb-2" data-en="Ergonomic Chair" data-ee="Ergonoomiline tool">Ergonomic Chair</h3>
+					<p class="text-gray-600 mb-2" data-en="Well-maintained office chair with adjustable height" data-ee="Heas seisukorras reguleeritava kõrgusega kontoritool">
+					  Well-maintained office chair with adjustable height
+					</p>
+					<p class="text-green-600 font-bold mb-4" data-en="€0 (Free)" data-ee="€0 (Tasuta)">€0 (Free)</p>
+					<button class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 transition"
+					  data-en="Contact" data-ee="Võta ühendust">Contact</button>
+				  </div>
+				</div>
+				
+				<div class="border rounded-lg overflow-hidden shadow hover:shadow-lg transition">
+				  <img src="images/furniture.png" alt="Chair" class="w-full h-48 object-cover">
+				  <div class="p-4">
+					<h3 class="font-semibold text-lg mb-2" data-en="Ergonomic Chair" data-ee="Ergonoomiline tool">Ergonomic Chair</h3>
+					<p class="text-gray-600 mb-2" data-en="Well-maintained office chair with adjustable height" data-ee="Heas seisukorras reguleeritava kõrgusega kontoritool">
+					  Well-maintained office chair with adjustable height
+					</p>
+					<p class="text-green-600 font-bold mb-4" data-en="€0 (Free)" data-ee="€0 (Tasuta)">€0 (Free)</p>
+					<button class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 transition"
+					  data-en="Contact" data-ee="Võta ühendust">Contact</button>
+				  </div>
+				</div>
+				
+				<div class="border rounded-lg overflow-hidden shadow hover:shadow-lg transition">
+				  <img src="images/furniture.png" alt="Chair" class="w-full h-48 object-cover">
+				  <div class="p-4">
+					<h3 class="font-semibold text-lg mb-2" data-en="Ergonomic Chair" data-ee="Ergonoomiline tool">Ergonomic Chair</h3>
+					<p class="text-gray-600 mb-2" data-en="Well-maintained office chair with adjustable height" data-ee="Heas seisukorras reguleeritava kõrgusega kontoritool">
+					  Well-maintained office chair with adjustable height
+					</p>
+					<p class="text-green-600 font-bold mb-4" data-en="€0 (Free)" data-ee="€0 (Tasuta)">€0 (Free)</p>
+					<button class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 transition"
+					  data-en="Contact" data-ee="Võta ühendust">Contact</button>
+				  </div>
+				</div>
+			  </div>
+			</div>
+		  </div>
+		</div>
+
+		<script>
+		  function toggleFindModal() {
+			const modal = document.getElementById('findModal');
+			modal.classList.toggle('hidden');
+		  }
+		</script>
+
+
+	<script>
+	  function setLanguage(lang) {
+		document.querySelectorAll('[data-en], [data-ee]').forEach(el => {
+		  const text = el.getAttribute(`data-${lang}`);
+		  if (text) el.textContent = text;
+		});
+
+		document.querySelectorAll('[data-en-placeholder], [data-ee-placeholder]').forEach(el => {
+		  const placeholder = el.getAttribute(`data-${lang}-placeholder`);
+		  if (placeholder) el.setAttribute('placeholder', placeholder);
+		});
+	  }
+	</script>
+
+	
+</body>
+
+
+<footer class="bg-gray-800 text-white py-8 z-10 relative">
+  <div class="max-w-6xl mx-auto px-4 py-10 grid md:grid-cols-2 gap-8 items-start">
+    <!-- Vasak pool: info -->
+    <div>
+      <h4 class="text-lg font-semibold mb-2">About ReuseHub</h4>
+      <p>ReuseHub is a platform that helps companies share and reuse office items.</p>
+    </div>
+
+    <!-- Parem pool: kontakt + ikoonid -->
+    <div class="flex flex-col items-end space-y-4 text-right pr-4">
+    <div>
+        <h4 class="text-lg font-semibold mb-2">Contact</h4>
+        <p>Email: contact@reusehub.com</p>
+        <p>Phone: +372 555 12345</p>
+    </div>
+    <div>
+        <h4 class="text-lg font-semibold mb-2">Follow us</h4>
+        <div class="flex space-x-4 text-2xl">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="text-white hover:text-green-400">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <!--<a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="text-white hover:text-green-400">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="text-white hover:text-green-400">
+                <i class="fab fa-x-twitter"></i>
+            </a>-->
+        </div>
+    </div>
+</div>
+
+
+
+  </div>
+
+    <div class="text-center py-4 text-sm bg-gray-900 space-y-1">
+        <p>© 2025 ReuseHub. All rights reserved.</p>
+        <p class="text-gray-400">Made with 💚 in Estonia</p>
+    </div>
+</footer>
+
+</footer>
+
+
+
+</html>
